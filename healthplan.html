@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Health and Calorie Calculator</title>
+</head>
+<body>
+    <div class="container">
+        <h2>BMI & Calorie Calculator</h2>
+        
+        <div class="form-group">
+            <label for="weight">Weight (kg):</label>
+            <input type="text" id="weight" placeholder="Enter weight">
+        </div>
+
+        <div class="form-group">
+            <label for="height">Height (cm):</label>
+            <input type="text" id="height" placeholder="Enter height">
+        </div>
+
+        <div class="form-group">
+            <label for="age">Age:</label>
+            <input type="text" id="age" placeholder="Enter age">
+        </div>
+
+        <div class="form-group">
+            <label for="gender">Gender:</label>
+            <select id="gender">
+                <option value="male">Men</option>
+                <option value="female">Women</option>
+            </select>
+        </div>
+
+        <button id="calcBtn">Generate Meal Plan</button>
+
+        <div class="results" id="outputArea">
+            <p><strong>BMI:</strong> <span id="bmiResult">-</span></p>
+            <p><strong>Calorie Target:</strong> <span id="calorieResult">-</span></p>
+            <p><strong>Suggested Meal Plan:</strong></p>
+            <ul id="mealList">
+                <li>No meal plan generated yet.</li>
+            </ul>
+            <p><strong>Total Meal Calories:</strong> <span id="totalMealCalories">0</span></p>
+        </div>
+
+        <div class="person-img">
+            <img id="bodyImage" src="img/person.png" alt="Body representation">
+        </div>
+
+        <p style="margin-top: 20px;"><a href="index.html">Back to Home</a></p>
+    </div>
+
+    <script>
+        const foodDatabase = [
+            { name: "Apple (1 medium)", calories: 95 },
+            { name: "Banana (1 medium)", calories: 105 },
+            { name: "Orange (1 medium)", calories: 62 },
+            { name: "Grapes (1 cup)", calories: 104 },
+            { name: "Strawberries (1 cup)", calories: 49 },
+            { name: "Broccoli (1 cup)", calories: 55 },
+            { name: "Carrots (1 cup)", calories: 52 },
+            { name: "Spinach (1 cup)", calories: 7 },
+            { name: "Potato (1 medium)", calories: 161 },
+            { name: "Sweet Potato (1 medium)", calories: 103 },
+            { name: "Avocado (half)", calories: 117 },
+            { name: "Chicken Breast (4oz)", calories: 165 },
+            { name: "Salmon (4oz)", calories: 235 },
+            { name: "Ground Beef 80/20 (4oz)", calories: 287 },
+            { name: "Egg (1 large)", calories: 72 },
+            { name: "Tofu (1/2 cup)", calories: 94 },
+            { name: "Black Beans (1/2 cup)", calories: 114 },
+            { name: "Lentils (1/2 cup)", calories: 115 },
+            { name: "Plain Greek Yogurt (1 cup)", calories: 100 },
+            { name: "Almonds (1 oz)", calories: 164 },
+            { name: "Peanuts (1 oz)", calories: 161 },
+            { name: "Peanut Butter (2 tbsp)", calories: 188 },
+            { name: "Brown Rice (1 cup cooked)", calories: 216 },
+            { name: "White Rice (1 cup cooked)", calories: 205 },
+            { name: "Quinoa (1 cup cooked)", calories: 222 },
+            { name: "Oats (1/2 cup dry)", calories: 150 },
+            { name: "Whole Wheat Bread (1 slice)", calories: 69 },
+            { name: "White Bread (1 slice)", calories: 75 },
+            { name: "Pasta (1 cup cooked)", calories: 220 },
+            { name: "Bagel (1 medium)", calories: 245 },
+            { name: "Flour Tortilla (8 inch)", calories: 144 },
+            { name: "Vanilla Ice Cream (1/2 cup)", calories: 137 },
+            { name: "Chocolate Chip Cookie (1 medium)", calories: 148 },
+            { name: "Potato Chips (1 oz)", calories: 152 },
+            { name: "Pretzels (1 oz)", calories: 108 },
+            { name: "Cheddar Cheese (1 oz)", calories: 113 },
+            { name: "Butter (1 tbsp)", calories: 102 },
+            { name: "Olive Oil (1 tbsp)", calories: 119 },
+            { name: "Whole Milk (1 cup)", calories: 149 },
+            { name: "Almond Milk (1 cup)", calories: 39 },
+            { name: "Orange Juice (1 cup)", calories: 112 },
+            { name: "Cola (12 oz)", calories: 140 },
+            { name: "Black Coffee (8 oz)", calories: 2 },
+            { name: "Bacon (2 slices)", calories: 86 },
+            { name: "Pork Sausage (1 link)", calories: 133 },
+            { name: "Pancakes (2 medium)", calories: 172 },
+            { name: "Waffle (1 large)", calories: 218 },
+            { name: "Honey (1 tbsp)", calories: 64 },
+            { name: "Maple Syrup (1 tbsp)", calories: 52 },
+            { name: "Cheese Pizza (1 slice)", calories: 285 }
+        ];
+
+        function calculateHealthPlan() {
+            var weightStr = document.getElementById("weight").value;
+            var heightStr = document.getElementById("height").value;
+            var ageStr = document.getElementById("age").value;
+            var gender = document.getElementById("gender").value;
+
+            var weight = parseFloat(weightStr);
+            var height = parseFloat(heightStr);
+            var age = parseInt(ageStr);
+
+            if (Number.isNaN(weight) || Number.isNaN(height) || Number.isNaN(age) || weight <= 0 || height <= 0 || age <= 0) {
+                alert("Please enter valid positive numbers for weight, height, and age.");
+                return;
+            }
+
+            var heightInMeters = height / 100;
+            var bmi = weight / (heightInMeters * heightInMeters);
+            var bmiFormatted = bmi.toFixed(2);
+
+            var basicCalories = 0;
+            if (gender === "male") {
+                basicCalories = (weight * 10) + (height * 6.25) - (age * 5) + 5;
+            } else {
+                basicCalories = (weight * 10) + (height * 6.25) - (age * 5) - 161;
+            }
+
+            var calorieTarget = 0;
+            if (bmi >= 30.0) {
+                calorieTarget = basicCalories - 750;
+            } else if (bmi >= 25.0 && bmi <= 29.9) {
+                calorieTarget = basicCalories - 500;
+            } else {
+                calorieTarget = basicCalories;
+            }
+
+            if (calorieTarget < 1200) {
+                calorieTarget = 1200;
+            }
+
+            var selectedFoods = [];
+            var currentMealCalories = 0;
+
+            for (var i = 0; i < foodDatabase.length; i++) {
+                var randomIndex = Math.floor(Math.random() * foodDatabase.length);
+                var food = foodDatabase[randomIndex];
+
+                if ((currentMealCalories + food.calories) <= calorieTarget) {
+                    var alreadyExists = false;
+                    for (var j = 0; j < selectedFoods.length; j++) {
+                        if (selectedFoods[j].name === food.name) {
+                            alreadyExists = true;
+                        }
+                    }
+
+                    if (!alreadyExists) {
+                        selectedFoods.push(food);
+                        currentMealCalories += food.calories;
+                    }
+                }
+            }
+
+            document.getElementById("bmiResult").textContent = bmiFormatted;
+            document.getElementById("calorieResult").textContent = Math.round(calorieTarget) + " kcal";
+            document.getElementById("totalMealCalories").textContent = currentMealCalories + " kcal";
+
+            var mealListUl = document.getElementById("mealList");
+            mealListUl.innerHTML = "";
+
+            for (var k = 0; k < selectedFoods.length; k++) {
+                var listItem = document.createElement("li");
+                listItem.textContent = selectedFoods[k].name + " (" + selectedFoods[k].calories + " kcal)";
+                mealListUl.appendChild(listItem);
+            }
+
+            var bodyImg = document.getElementById("bodyImage");
+            var scaleFactor = 1 + (bmi - 22) * 0.02;
+            if (scaleFactor < 0.8) scaleFactor = 0.8;
+            if (scaleFactor > 1.4) scaleFactor = 1.4;
+
+            bodyImg.animate([
+                { transform: 'scale(1)' },
+                { transform: 'scale(' + scaleFactor + ')' },
+                { transform: 'scale(1)' }
+            ], {
+                duration: 1500,
+                iterations: 1,
+                fill: "forwards"
+            });
+        }
+
+        var btn = document.getElementById("calcBtn");
+        btn.addEventListener("click", calculateHealthPlan, false);
+    </script>
+</body>
+</html>
