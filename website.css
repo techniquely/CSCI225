@@ -1,129 +1,150 @@
-@keyframes fadeRise {
-    from{
+@keyframes widgetPop {
+    from {
         opacity: 0;
-        transform: translateY(14px);
+        transform: scale(0.97) translateY(10px);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: scale(1) translateY(0);
     }
 }
 
-body{
-    background-color: #0b0b0c;
-    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%23d4af37' stroke-width='0.75' stroke-opacity='0.12'%3E%3Cpath d='M30 0c16.569 0 30 13.431 30 30 0 16.569-13.431 30-30 30C13.431 60 0 46.569 0 30 0 13.431 13.431 0 30 0zm0 10c-11.046 0-20 8.954-20 20s8.954 20 20 20 20-8.954 20-20-8.954-20-20-20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    color: #f2ede4;
-    font-family: 'Lora', Georgia, serif;
-    max-width: 960px;
+body {
+    background-color: #b8b8ba;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.35) 18px, transparent 19px),
+                      radial-gradient(rgba(255, 255, 255, 0.35) 18px, transparent 19px);
+    background-size: 90px 90px;
+    background-position: 0 0, 45px 45px;
+    color: #3a2a35;
+    font-family: 'Quicksand', sans-serif;
+    max-width: 920px;
     margin: 0 auto;
-    padding: 20px;
-    line-height: 1.6;
+    padding: 24px 16px;
 }
+
+
 h1, h2 {
-    font-family: 'Cinzel Decorative', Georgia, serif;
     text-transform: uppercase;
-    letter-spacing: 3px;
-    color: #d4af37;
-    text-shadow: 2px 2px 8px rgba(212, 175, 55, 0.35);
+    letter-spacing: 2.5px;
+    color: #ffffff;
+    text-shadow: 0 2px 6px rgba(105, 68, 92, 0.55);
     margin-top: 0;
 }
+
+h2 {
+    color: #7d536f;
+    text-shadow: 1px 1px 0px #ffffff;
+    font-size: 1.35rem;
+}
+
+
 header {
+    background: linear-gradient(135deg, #f9dfe9 0%, #ffffff 55%, #e7d5e2 100%);
+    border: 3px solid #ffffff;
+    border-radius: 28px;
+    padding: 28px 20px;
     text-align: center;
-    padding: 30px 20px;
-    margin-bottom: 25px;
-    border-bottom: 1px solid #4a3f28;
-    animation: fadeRise 0.8s ease-out;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 20px rgba(92, 68, 84, 0.22);
+    animation: widgetPop 0.6s ease-out;
 }
 
 header h1 {
-    font-size: 2.2rem;
+    color: #8c587a;
+    text-shadow: 2px 2px 0px #ffffff;
     margin-bottom: 0;
+    font-size: 1.9rem;
 }
 
-/* 3. Layouts & Rounded Corner Borders */
+
 section, aside, .hero-block {
-    background-color: #141416;
-    border: 1px solid #4a3f28;
-    /* Asymmetrical Art Nouveau curve */
-    border-radius: 24px 4px 24px 4px;
-    padding: 25px 30px;
-    margin-bottom: 28px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
-    animation: fadeRise 0.9s ease-out;
+    background-color: rgba(255, 255, 255, 0.92);
+    border: 2px solid #ffffff;
+    border-radius: 26px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 20px rgba(84, 62, 77, 0.18);
+    animation: widgetPop 0.7s ease-out;
 }
 
 .hero-block {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 24px;
     flex-wrap: wrap;
+    background-color: #f7eef3;
 }
 
 .hero-block img {
-    width: 150px;
-    height: 150px;
+    width: 145px;
+    height: 145px;
     object-fit: cover;
-    border: 2px solid #d4af37;
-    border-radius: 50%;
-    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border: 4px solid #ffffff;
+    border-radius: 28px; /* Rounded app-icon shape */
+    box-shadow: 0 6px 14px rgba(125, 83, 111, 0.25);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* Transform & Transition on Avatar */
 .hero-block img:hover {
-    transform: scale(1.06) rotate(2deg);
-    box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    transform: scale(1.06) rotate(-2deg);
+    box-shadow: 0 10px 22px rgba(212, 122, 165, 0.45);
 }
 
 blockquote {
     font-style: italic;
-    font-size: 1.15rem;
-    color: #e5c158;
-    border-left: 3px solid #d4af37;
-    padding-left: 18px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #7d536f;
+    background-color: #ffffff;
+    border-left: 5px solid #e89ec0;
+    border-radius: 16px;
+    padding: 14px 18px;
     margin: 0;
     flex: 1;
 }
 
-/* 4. Font & Paragraph Rules */
+
 p {
-    font-family: 'Lora', Georgia, serif;
-    line-height: 1.8;
+    font-family: 'Quicksand', sans-serif;
+    line-height: 1.75;
     text-align: left;
-    color: #eae4d7;
+    color: #463541;
+    font-weight: 500;
 }
 
-/* Selector Practice: First Letter of All Paragraphs */
+
 p::first-letter {
-    font-family: 'Cinzel Decorative', Georgia, serif;
-    font-size: 1.8rem;
-    font-weight: bold;
-    color: #d4af37;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #d66fa0;
     padding-right: 2px;
 }
 
-/* Selector Practice: Box Shadow for First Paragraph in Portfolio */
 #Portfolio p:first-of-type {
-    background-color: #1c1c1f;
+    background-color: #fdf5f9;
+    border: 1px solid #f2c6dc;
+    border-radius: 18px;
     padding: 14px 18px;
-    border-left: 3px solid #d4af37;
-    border-radius: 8px;
-    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+    box-shadow: 0 6px 16px rgba(214, 111, 160, 0.25);
 }
 
-/* 5. List Rules: Font Color, Weight, Inline Nav & Custom Marker */
 ul {
-    color: #dfd7c5;
+    color: #573d4f;
     font-weight: 600;
 }
 
-/* Display Navigation List in One Line */
+aside {
+    background-color: rgba(255, 255, 255, 0.72);
+    padding: 14px 20px;
+}
+
 nav ul {
     list-style-type: none;
-    padding: 10px 0 0 0;
+    padding: 8px 0 0 0;
     margin: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
+    gap: 12px;
     justify-content: center;
 }
 
@@ -131,10 +152,10 @@ nav ul li {
     display: inline;
 }
 
-/* Custom List-Item Marker Image (Gold Diamond SVG) */
+
 .custom-list {
-    list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpolygon points='6,0 12,6 6,12 0,6' fill='%23d4af37'/%3E%3C/svg%3E");
-    padding-left: 25px;
+    list-style-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24'%3E%3Cpath fill='%23e07aa8' d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+    padding-left: 26px;
 }
 
 .custom-list li {
@@ -143,48 +164,51 @@ nav ul li {
 
 summary {
     cursor: pointer;
-    color: #d4af37;
-    font-weight: bold;
+    color: #8c587a;
+    font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
     font-size: 0.9rem;
 }
 
-/* 6. Link Rules & Hover Transitions */
+
 a {
     text-decoration: none;
-    color: #d4af37;
-    border-bottom: 1px solid transparent;
-    padding: 2px 4px;
-    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+    color: #8c587a;
+    background-color: #f9e6f0;
+    padding: 5px 12px;
+    border-radius: 14px;
+    font-weight: 700;
+    display: inline-block;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 
 a:hover {
-    color: #0b0b0c;
-    background-color: #d4af37;
-    border-radius: 4px;
+    background-color: #d66fa0;
+    color: #ffffff;
+    transform: translateY(-2px);
 }
 
-/* 7. Table Styling & Even Row Selector */
+
 table {
     width: 100%;
     border-collapse: collapse;
-    border: 2px solid #d4af37;
+    border: 3px solid #9e7b93;
     empty-cells: show;
-    margin-top: 15px;
-    background-color: #111113;
+    margin-top: 14px;
+    background-color: #ffffff;
 }
 
 th, td {
-    border: 1px solid #4a3f28;
+    border: 1px solid #d8c3d1;
     padding: 12px 10px;
     vertical-align: middle;
     text-align: center;
 }
 
 th {
-    background-color: #1f1b13;
-    color: #d4af37;
+    background-color: #9e7b93;
+    color: #ffffff;
     text-transform: uppercase;
     letter-spacing: 1px;
     font-size: 0.9rem;
@@ -192,35 +216,45 @@ th {
 
 
 tr:nth-child(even) {
-    background-color: #1a1917;
+    background-color: #f7eef4;
 }
 
 td {
-    transition: background-color 0.25s ease;
+    transition: background-color 0.2s ease;
 }
 
 td:hover {
-    background-color: #2b2416;
+    background-color: #f3d7e7;
 }
 
-
 footer {
-    background-color: #161412;
-    border: 1px solid #4a3f28;
-    border-radius: 16px;
+    background-color: #9e7b93;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    border-radius: 26px;
     padding: 20px;
     text-align: center;
-    margin-top: 30px;
+    margin-top: 24px;
+    box-shadow: 0 8px 20px rgba(84, 62, 77, 0.2);
 }
 
 footer p {
+    color: #ffffff;
     text-align: center;
     margin: 6px 0;
-    font-size: 0.95rem;
 }
 
 footer p::first-letter {
     font-size: inherit;
-    font-family: inherit;
     color: inherit;
+}
+
+footer a {
+    background-color: #ffffff;
+    color: #8c587a;
+}
+
+footer a:hover {
+    background-color: #f3c6d8;
+    color: #3a2a35;
 }
